@@ -6,6 +6,36 @@ A full-featured Angular 20 Hospital Management System with role-based access con
 
 ## 🚀 Quick Start
 
+✨ Features
+👤 Authentication & Authorization
+
+JWT-free session auth using localStorage
+Role-based route guards (authGuard + roleGuard)
+Three roles: Admin, Doctor, Patient
+Redirect after login based on user role
+
+🛡️ Admin Panel
+
+Dashboard with live stats (total doctors, patients, appointments, prescriptions) and appointment status breakdown
+Full CRUD for Doctors — add, edit, delete, toggle availability
+Full CRUD for Patients — add, edit, delete, search by name
+View & manage all Appointments — confirm, complete, or cancel any booking
+
+👨‍⚕️ Doctor Portal
+
+View and manage appointments assigned to the logged-in doctor
+Create prescriptions for patients with multi-medication support (name, dosage, frequency, duration)
+View prescription history
+
+🧑‍🦱 Patient Portal
+
+Browse public doctor directory, filter by name or specialty
+View detailed doctor profile
+Book appointments with any available doctor (date, time slot, reason)
+View and filter own appointments by status
+Edit personal profile (contact info, address, blood group, DOB)
+View prescriptions issued by doctors
+
 ### 1. Install Angular CLI (if not already)
 ```bash
 npm install -g @angular/cli
