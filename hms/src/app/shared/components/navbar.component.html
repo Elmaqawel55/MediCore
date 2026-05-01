@@ -1,0 +1,43 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <a class="nav-brand" routerLink="/">
+      <span class="brand-cross">✚</span> MediCore
+    </a>
+
+    <button class="menu-toggle" (click)="toggle()">☰</button>
+
+    <ul class="nav-links" [class.open]="menuOpen">
+      <li><a routerLink="/doctors" routerLinkActive="active">Doctors</a></li>
+
+      @switch (role) {
+        @case ('patient') {
+          <li><a routerLink="/patient/profile" routerLinkActive="active">My Profile</a></li>
+          <li><a routerLink="/appointments/book" routerLinkActive="active">Book Appointment</a></li>
+          <li><a routerLink="/appointments" routerLinkActive="active">My Appointments</a></li>
+          <li><a routerLink="/patient/prescriptions" routerLinkActive="active">Prescriptions</a></li>
+        }
+        @case ('doctor') {
+          <li><a routerLink="/doctor/prescriptions" routerLinkActive="active">Prescriptions</a></li>
+          <li><a routerLink="/appointments" routerLinkActive="active">Appointments</a></li>
+        }
+        @case ('admin') {
+          <li><a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a></li>
+          <li><a routerLink="/admin/doctors" routerLinkActive="active">Doctors</a></li>
+          <li><a routerLink="/admin/patients" routerLinkActive="active">Patients</a></li>
+          <li><a routerLink="/admin/appointments" routerLinkActive="active">Appointments</a></li>
+        }
+      }
+
+      @if (!auth.isLoggedIn()) {
+        <li><a routerLink="/login" routerLinkActive="active">Login</a></li>
+        <li><a routerLink="/register" class="btn-nav">Register</a></li>
+      } @else {
+        <li class="user-info">
+          <span class="role-badge">{{ role }}</span>
+          <span class="user-name">{{ user?.name }}</span>
+        </li>
+        <li><button class="btn-logout" (click)="logout()">Logout</button></li>
+      }
+    </ul>
+  </div>
+</nav>

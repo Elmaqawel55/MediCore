@@ -1,0 +1,101 @@
+<app-navbar></app-navbar>
+
+<div class="page-wrapper">
+  <div class="page-header-row">
+    <div>
+      <h1>Appointments</h1>
+      <p>
+        @if (role === 'patient') { Your scheduled appointments }
+        @else if (role === 'doctor') { Your patient appointments }
+        @else { All hospital appointments }
+      </p>
+    </div>
+    @if (role === 'patient') {
+      <a routerLink="/appointments/book" class="btn-new">+ New Appointment</a>
+    }
+  </div>
+
+  @if (loading) {
+    <div class="loading">
+      <div class="spinner-lg"></div><p>Loading appointments...</p>
+    </div>
+  } @else {
+    <div class="filter-tabs">
+      @for (s of ['all','pending','confirmed','completed','cancelled']; track s) {
+        <button 
+          class="filter-tab"
+          [class.active]="filterStatus === s"
+          (click)="setFilter(s)">
+          {{ s | titlecase }}
+          <span class="filter-count">{{ countByStatus(s) }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="apt-list">
+      @for (apt of filtered; track apt.id) {
+        <div class="apt-card">
+          <div class="apt-card-left">
+            <div class="apt-date-block">
+              <span class="apt-day">{{ apt.date | date:'d' }}</span>
+              <span class="apt-month">{{ apt.date | date:'MMM' }}</span>
+            </div>
+            <div class="apt-time">{{ apt.time }}</div>
+          </div>
+
+          <div class="apt-card-body">
+            <div class="apt-parties">
+              @if (role !== 'doctor') {
+                <span class="apt-doctor">👨‍⚕️ {{ apt.doctorName || 'Doctor #' + apt.doctorId }}</span>
+              } @else {
+                <span class="apt-doctor">🧑‍🦱 {{ apt.patientName || 'Patient #' + apt.patientId }}</span>
+              }
+            </div>
+            <p class="apt-reason">{{ apt.reason }}</p>
+            @if (apt.notes) { <div class="apt-notes">📝 {{ apt.notes }}</div> }
+          </div>
+
+          <div class="apt-card-right">
+            <span class="badge" [ngClass]="getStatusClass(apt.status)">{{ apt.status }}</span>
+
+            <div class="apt-actions">
+              @switch (role) {
+                @case ('doctor') {
+                  @if (apt.status === 'pending') {
+                    <button class="btn-action confirm" (click)="updateStatus(apt.id!, 'confirmed')">✓ Confirm</button>
+                    <button class="btn-action cancel" (click)="updateStatus(apt.id!, 'cancelled')">✕ Cancel</button>
+                  } @else if (apt.status === 'confirmed') {
+                    <button class="btn-action complete" (click)="updateStatus(apt.id!, 'completed')">✓ Complete</button>
+                  }
+                }
+
+                @case ('patient') {
+                  @if (apt.status === 'pending' || apt.status === 'confirmed') {
+                    <button class="btn-action cancel" (click)="updateStatus(apt.id!, 'cancelled')">✕ Cancel</button>
+                  }
+                }
+
+                @case ('admin') {
+                  @if (apt.status === 'pending') {
+                    <button class="btn-action confirm" (click)="updateStatus(apt.id!, 'confirmed')">Confirm</button>
+                  }
+                  @if (apt.status !== 'cancelled' && apt.status !== 'completed') {
+                    <button class="btn-action cancel" (click)="updateStatus(apt.id!, 'cancelled')">Cancel</button>
+                  }
+                }
+              }
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state">
+          <span class="empty-icon">📅</span>
+          <p>No {{ filterStatus === 'all' ? '' : filterStatus }} appointments found.</p>
+          @if (role === 'patient') {
+            <a routerLink="/appointments/book" class="btn-new-sm">Book one now</a>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

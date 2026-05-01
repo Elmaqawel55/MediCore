@@ -1,0 +1,161 @@
+<app-navbar></app-navbar>
+
+<div class="page-wrapper">
+  <div class="page-header-row">
+    <div>
+      <h1>💊 Prescriptions</h1>
+      <p>Manage prescriptions for your patients</p>
+    </div>
+    @if (!showForm) {
+      <button (click)="openForm()" class="btn-add">+ New Prescription</button>
+    }
+  </div>
+
+  @if (success) { <div class="alert-success">✅ {{ success }}</div> }
+  @if (error) { <div class="alert-error">⚠️ {{ error }}</div> }
+
+  @if (showForm) {
+    <div class="form-panel">
+      <div class="form-panel-header">
+        <h2>New Prescription</h2>
+        <button (click)="closeForm()" class="btn-close">✕</button>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="form-grid-2">
+          <div class="field-group full-width">
+            <label>Patient <span class="req">*</span></label>
+            <select formControlName="patientId" (change)="onPatientChange()"
+              [class.invalid]="form.get('patientId')?.invalid && form.get('patientId')?.touched">
+              <option value="">-- Select Patient --</option>
+              @for (p of patients; track p.id) {
+                <option [value]="p.id">{{ p.name }}</option>
+              }
+            </select>
+            @if (form.get('patientId')?.invalid && form.get('patientId')?.touched) {
+              <span class="field-error">Required</span>
+            }
+          </div>
+
+          <div class="field-group full-width">
+            <label>Diagnosis <span class="req">*</span></label>
+            <input type="text" formControlName="diagnosis" placeholder="e.g. Hypertension, Type 2 Diabetes"
+              [class.invalid]="form.get('diagnosis')?.invalid && form.get('diagnosis')?.touched" />
+            @if (form.get('diagnosis')?.invalid && form.get('diagnosis')?.touched) {
+              <span class="field-error">Required</span>
+            }
+          </div>
+        </div>
+
+        <div class="med-section">
+          <div class="med-section-header">
+            <h3>Medications</h3>
+            <button type="button" (click)="addMed()" class="btn-add-med">+ Add Medication</button>
+          </div>
+
+          <div formArrayName="medications">
+            @for (med of meds.controls; track $index) {
+              <div class="med-row" [formGroupName]="$index">
+                <div class="med-num">{{ $index + 1 }}</div>
+                <div class="med-fields">
+                  <div class="field-group">
+                    <label>Medication Name <span class="req">*</span></label>
+                    <input type="text" formControlName="name" placeholder="e.g. Lisinopril"
+                      [class.invalid]="med.get('name')?.invalid && med.get('name')?.touched" />
+                  </div>
+                  <div class="field-group">
+                    <label>Dosage</label>
+                    <input type="text" formControlName="dosage" placeholder="e.g. 10mg" />
+                  </div>
+                  <div class="field-group">
+                    <label>Frequency</label>
+                    <input type="text" formControlName="frequency" placeholder="e.g. Once daily" />
+                  </div>
+                  <div class="field-group">
+                    <label>Duration</label>
+                    <input type="text" formControlName="duration" placeholder="e.g. 30 days" />
+                  </div>
+                </div>
+                <button type="button" (click)="removeMed($index)" class="btn-remove-med" [disabled]="meds.length === 1">✕</button>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Instructions / Notes</label>
+          <textarea formControlName="instructions" rows="3" placeholder="Additional instructions for the patient..."></textarea>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" (click)="closeForm()" class="btn-cancel">Cancel</button>
+          <button type="submit" class="btn-submit" [disabled]="loading">
+            @if (!loading) { <span>Save Prescription</span> }
+            @else { <span class="spinner"></span> }
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  @if (listLoading) {
+    <div class="loading">
+      <div class="spinner-lg"></div><p>Loading prescriptions...</p>
+    </div>
+  } @else {
+    <div class="rx-list">
+      @for (rx of prescriptions; track rx.id) {
+        <div class="rx-card">
+          <div class="rx-card-header" (click)="toggleExpand(rx.id!)">
+            <div class="rx-meta">
+              <span class="rx-patient">🧑‍🦱 {{ rx.patientName }}</span>
+              <span class="rx-date">{{ rx.date }}</span>
+            </div>
+            <div class="rx-diagnosis">{{ rx.diagnosis }}</div>
+            <div class="rx-right">
+              <span class="med-count">{{ rx.medications.length }} med{{ rx.medications.length !== 1 ? 's' : '' }}</span>
+              <span class="expand-icon">{{ expandedId === rx.id ? '▲' : '▼' }}</span>
+            </div>
+          </div>
+
+          @if (expandedId === rx.id) {
+            <div class="rx-body">
+              <table class="med-table">
+                <thead>
+                  <tr>
+                    <th>Medication</th><th>Dosage</th><th>Frequency</th><th>Duration</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (med of rx.medications; track $index) {
+                    <tr>
+                      <td>{{ med.name }}</td>
+                      <td>{{ med.dosage || '—' }}</td>
+                      <td>{{ med.frequency || '—' }}</td>
+                      <td>{{ med.duration || '—' }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+              @if (rx.instructions) {
+                <div class="rx-instructions">
+                  <strong>Instructions:</strong> {{ rx.instructions }}
+                </div>
+              }
+              <div class="rx-actions">
+                <button (click)="deletePrescription(rx.id!)" class="btn-delete">🗑 Delete</button>
+              </div>
+            </div>
+          }
+        </div>
+      } @empty {
+        @if (!showForm) {
+          <div class="empty-state">
+            <span class="empty-icon">💊</span>
+            <p>No prescriptions yet. Add your first prescription above.</p>
+          </div>
+        }
+      }
+    </div>
+  }
+</div>

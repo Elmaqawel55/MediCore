@@ -1,0 +1,164 @@
+<app-navbar></app-navbar>
+
+<div class="page-wrapper">
+  @if (loading) {
+    <div class="loading">
+      <div class="spinner-lg"></div>
+      <p>Loading profile...</p>
+    </div>
+  } @else {
+    <div class="page-header">
+      <div class="header-avatar">{{ patient?.name?.[0] ?? '?' }}</div>
+      <div>
+        <h1>{{ patient?.name ?? 'My Profile' }}</h1>
+        <p class="header-sub">Patient Portal</p>
+      </div>
+    </div>
+
+    @if (successMsg) {
+      <div class="alert-success">✅ {{ successMsg }}</div>
+    }
+
+    <div class="tabs">
+      <button class="tab-btn" [class.active]="activeTab === 'profile'" (click)="activeTab = 'profile'">
+        👤 Profile Info
+      </button>
+      <button class="tab-btn" [class.active]="activeTab === 'history'" (click)="activeTab = 'history'">
+        📋 Appointment History
+        @if (appointments.length) {
+          <span class="tab-badge">{{ appointments.length }}</span>
+        }
+      </button>
+    </div>
+
+    @if (activeTab === 'profile') {
+      <div class="tab-content">
+        <div class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">Personal Information</h2>
+            @if (!editMode) {
+              <button (click)="startEdit()" class="btn-edit">✏️ Edit</button>
+            }
+          </div>
+
+          @if (!editMode && patient) {
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="info-label">Full Name</span>
+                <span class="info-val">{{ patient.name }}</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Email</span>
+                <span class="info-val">{{ patient.email }}</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Phone</span>
+                <span class="info-val">{{ patient.phone }}</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Date of Birth</span>
+                <span class="info-val">{{ patient.dob }}</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Gender</span>
+                <span class="info-val" style="text-transform:capitalize">{{ patient.gender }}</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Blood Group</span>
+                <span class="info-val blood-group">{{ patient.bloodGroup }}</span>
+              </div>
+              <div class="info-item full-width">
+                <span class="info-label">Address</span>
+                <span class="info-val">{{ patient.address }}</span>
+              </div>
+            </div>
+          } @else if (!editMode && !patient) {
+            <div class="empty-profile">
+              <p>No profile data found. Please contact admin to set up your patient profile.</p>
+            </div>
+          }
+
+          @if (editMode) {
+            <form [formGroup]="form" (ngSubmit)="save()" class="edit-form">
+              <div class="form-grid">
+                <div class="field-group">
+                  <label>Full Name</label>
+                  <input type="text" formControlName="name" />
+                </div>
+                <div class="field-group">
+                  <label>Email</label>
+                  <input type="email" formControlName="email" />
+                </div>
+                <div class="field-group">
+                  <label>Phone</label>
+                  <input type="text" formControlName="phone" />
+                </div>
+                <div class="field-group">
+                  <label>Date of Birth</label>
+                  <input type="date" formControlName="dob" />
+                </div>
+                <div class="field-group">
+                  <label>Gender</label>
+                  <select formControlName="gender">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label>Blood Group</label>
+                  <select formControlName="bloodGroup">
+                    @for (bg of ['A+','A-','B+','B-','O+','O-','AB+','AB-']; track bg) {
+                      <option [value]="bg">{{ bg }}</option>
+                    }
+                  </select>
+                </div>
+                <div class="field-group full-width">
+                  <label>Address</label>
+                  <input type="text" formControlName="address" />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="button" (click)="cancelEdit()" class="btn-cancel">Cancel</button>
+                <button type="submit" class="btn-save" [disabled]="saving">
+                  @if (!saving) {
+                    <span>Save Changes</span>
+                  } @else {
+                    <span class="spinner-sm"></span>
+                  }
+                </button>
+              </div>
+            </form>
+          }
+        </div>
+      </div>
+    }
+
+    @if (activeTab === 'history') {
+      <div class="tab-content">
+        <div class="card">
+          <h2 class="card-title">Appointment History</h2>
+
+          <div class="apt-list">
+            @for (apt of appointments; track apt.id) {
+              <div class="apt-row">
+                <div class="apt-icon">🏥</div>
+                <div class="apt-info">
+                  <p class="apt-doctor">{{ apt.doctorName ?? 'Doctor #' + apt.doctorId }}</p>
+                  <p class="apt-meta">{{ apt.date }} · {{ apt.time }}</p>
+                  <p class="apt-reason">{{ apt.reason }}</p>
+                </div>
+                <span class="badge" [ngClass]="getStatusClass(apt.status)">{{ apt.status }}</span>
+              </div>
+            } @empty {
+              <div class="empty-state">
+                <span class="empty-icon">📅</span>
+                <p>No appointments yet.</p>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,167 @@
+{
+  "posts": [
+    {
+      "id": 1,
+      "title": "json-server",
+      "author": "typicode"
+    }
+  ],
+  "comments": [
+    {
+      "id": 1,
+      "body": "some comment",
+      "postId": 1
+    }
+  ],
+  "profile": {
+    "name": "typicode"
+  },
+  "users": [
+    {
+      "id": 1,
+      "name": "Admin User",
+      "email": "admin@hms.com",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "name": "Dr. Sarah Lee",
+      "email": "doctor@hms.com",
+      "password": "doctor123",
+      "role": "doctor",
+      "doctorId": 1
+    },
+    {
+      "id": 3,
+      "name": "John Patient",
+      "email": "patient@hms.com",
+      "password": "patient123",
+      "role": "patient",
+      "patientId": 1
+    },
+    {
+      "name": "Ahmed",
+      "email": "ahmedelmaqawe44@gmail.com",
+      "password": "123456",
+      "role": "patient",
+      "id": 4
+    }
+  ],
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Dr. Sarah Lee",
+      "specialty": "Cardiology",
+      "email": "sarah@hms.com",
+      "phone": "+1-555-0101",
+      "experience": 12,
+      "available": true,
+      "bio": "Specialist in heart disease and cardiovascular conditions with 12 years of clinical practice."
+    },
+    {
+      "id": 2,
+      "name": "Dr. James Carter",
+      "specialty": "Neurology",
+      "email": "james@hms.com",
+      "phone": "+1-555-0102",
+      "experience": 8,
+      "available": true,
+      "bio": "Expert in neurological disorders, epilepsy, and brain health."
+    },
+    {
+      "id": 3,
+      "name": "Dr. Aisha Rahman",
+      "specialty": "Pediatrics",
+      "email": "aisha@hms.com",
+      "phone": "+1-555-0103",
+      "experience": 10,
+      "available": false,
+      "bio": "Dedicated to child healthcare, development, and preventive medicine."
+    },
+    {
+      "id": 4,
+      "name": "Dr. Mark Thompson",
+      "specialty": "Orthopedics",
+      "email": "mark@hms.com",
+      "phone": "+1-555-0104",
+      "experience": 15,
+      "available": true,
+      "bio": "Specializing in joint replacement and sports medicine."
+    }
+  ],
+  "patients": [
+    {
+      "id": 1,
+      "name": "John Patient",
+      "email": "patient@hms.com",
+      "phone": "+1-555-0200",
+      "dob": "1990-05-15",
+      "gender": "male",
+      "address": "123 Main St, Cairo",
+      "bloodGroup": "O+",
+      "userId": 3
+    }
+  ],
+  "appointments": [
+    {
+      "id": 1,
+      "patientId": 1,
+      "doctorId": 1,
+      "patientName": "John Patient",
+      "doctorName": "Dr. Sarah Lee",
+      "date": "2026-04-20",
+      "time": "10:00",
+      "reason": "Annual cardiac checkup and blood pressure monitoring",
+      "status": "completed"
+    },
+    {
+      "id": 2,
+      "patientId": 1,
+      "doctorId": 2,
+      "patientName": "John Patient",
+      "doctorName": "Dr. James Carter",
+      "date": "2026-04-25",
+      "time": "14:00",
+      "reason": "Follow-up on recurring headaches and dizziness",
+      "status": "pending"
+    },
+    {
+      "doctorId": "1",
+      "date": "2026-09-25",
+      "time": "09:00",
+      "reason": "شششششششششششششششششش",
+      "patientId": 1,
+      "patientName": "John Patient",
+      "doctorName": "Dr. Sarah Lee",
+      "status": "pending",
+      "id": 3
+    }
+  ],
+  "prescriptions": [
+    {
+      "id": 1,
+      "doctorId": 1,
+      "patientId": 1,
+      "doctorName": "Dr. Sarah Lee",
+      "patientName": "John Patient",
+      "date": "2026-04-01",
+      "diagnosis": "Hypertension Stage 1",
+      "medications": [
+        {
+          "name": "Lisinopril",
+          "dosage": "10mg",
+          "frequency": "Once daily",
+          "duration": "30 days"
+        },
+        {
+          "name": "Amlodipine",
+          "dosage": "5mg",
+          "frequency": "Once daily",
+          "duration": "30 days"
+        }
+      ],
+      "instructions": "Take both medications in the morning with food. Avoid high-sodium foods and monitor BP daily."
+    }
+  ]
+}

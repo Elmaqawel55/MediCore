@@ -1,0 +1,142 @@
+<app-navbar></app-navbar>
+
+<div class="page-wrapper">
+  <div class="page-header-row">
+    <div>
+      <h1>👨‍⚕️ Manage Doctors</h1>
+      <p>Add, edit, and remove doctors from the system</p>
+    </div>
+    @if (!showForm) {
+      <button (click)="openAdd()" class="btn-add">+ Add Doctor</button>
+    }
+  </div>
+
+  @if (showForm) {
+    <div class="form-panel">
+      <div class="form-panel-header">
+        <h2>{{ editingId ? 'Edit Doctor' : 'Add New Doctor' }}</h2>
+        <button (click)="closeForm()" class="btn-close">✕</button>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <div class="form-grid">
+          <div class="field-group">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" formControlName="name" placeholder="Dr. Jane Smith"
+              [class.invalid]="form.get('name')?.invalid && form.get('name')?.touched" />
+            @if (form.get('name')?.invalid && form.get('name')?.touched) {
+              <span class="field-error">Required</span>
+            }
+          </div>
+
+          <div class="field-group">
+            <label>Specialty <span class="req">*</span></label>
+            <input type="text" formControlName="specialty" placeholder="Cardiology"
+              [class.invalid]="form.get('specialty')?.invalid && form.get('specialty')?.touched" />
+            @if (form.get('specialty')?.invalid && form.get('specialty')?.touched) {
+              <span class="field-error">Required</span>
+            }
+          </div>
+
+          <div class="field-group">
+            <label>Email <span class="req">*</span></label>
+            <input type="email" formControlName="email" placeholder="doctor@hospital.com"
+              [class.invalid]="form.get('email')?.invalid && form.get('email')?.touched" />
+            @if (form.get('email')?.invalid && form.get('email')?.touched) {
+              <span class="field-error">Valid email required</span>
+            }
+          </div>
+
+          <div class="field-group">
+            <label>Phone <span class="req">*</span></label>
+            <input type="text" formControlName="phone" placeholder="+1-555-0100"
+              [class.invalid]="form.get('phone')?.invalid && form.get('phone')?.touched" />
+            @if (form.get('phone')?.invalid && form.get('phone')?.touched) {
+              <span class="field-error">Required</span>
+            }
+          </div>
+
+          <div class="field-group">
+            <label>Years of Experience <span class="req">*</span></label>
+            <input type="number" formControlName="experience" min="0" placeholder="5" />
+          </div>
+
+          <div class="field-group availability-field">
+            <label>Availability</label>
+            <label class="toggle-label">
+              <input type="checkbox" formControlName="available" class="toggle-input" />
+              <span class="toggle-track">
+                <span class="toggle-thumb"></span>
+              </span>
+              <span class="toggle-text">{{ form.get('available')?.value ? 'Available' : 'Unavailable' }}</span>
+            </label>
+          </div>
+
+          <div class="field-group full-width">
+            <label>Bio</label>
+            <textarea formControlName="bio" rows="3" placeholder="Brief description of the doctor's expertise..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" (click)="closeForm()" class="btn-cancel">Cancel</button>
+          <button type="submit" class="btn-save" [disabled]="saving">
+            @if (!saving) {
+              <span>{{ editingId ? 'Update Doctor' : 'Add Doctor' }}</span>
+            } @else {
+              <span class="spinner"></span>
+            }
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <div class="search-bar">
+    <input type="text" [(ngModel)]="search" placeholder="🔍 Search by name or specialty..." class="search-input" />
+    <span class="results-count">{{ filtered.length }} doctor(s)</span>
+  </div>
+
+  @if (loading) {
+    <div class="loading"><div class="spinner-lg"></div><p>Loading doctors...</p></div>
+  } @else {
+    <div class="data-table">
+      <div class="table-head">
+        <span>Doctor</span>
+        <span>Specialty</span>
+        <span>Contact</span>
+        <span>Experience</span>
+        <span>Status</span>
+        <span>Actions</span>
+      </div>
+
+      @for (d of filtered; track d.id) {
+        <div class="table-row">
+          <span class="col-name">
+            <div class="row-avatar">{{ d.name.charAt(0) }}</div>
+            {{ d.name }}
+          </span>
+          <span class="col-spec">{{ d.specialty }}</span>
+          <span class="col-contact">
+            <span class="contact-line">{{ d.email }}</span>
+            <span class="contact-line muted">{{ d.phone }}</span>
+          </span>
+          <span class="col-exp">{{ d.experience }} yrs</span>
+          <span>
+            <span class="avail-badge" [class.avail]="d.available" [class.unavail]="!d.available">
+              {{ d.available ? 'Available' : 'Unavailable' }}
+            </span>
+          </span>
+          <span class="col-actions">
+            <button (click)="openEdit(d)" class="btn-edit">✏️ Edit</button>
+            <button (click)="delete(d.id!)" class="btn-delete">🗑</button>
+          </span>
+        </div>
+      } @empty {
+        <div class="empty-state">
+          <span class="empty-icon">👨‍⚕️</span>
+          <p>No doctors found.</p>
+        </div>
+      }
+    </div>
+  }
+</div>

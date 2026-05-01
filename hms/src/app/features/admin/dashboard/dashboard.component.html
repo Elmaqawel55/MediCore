@@ -1,0 +1,136 @@
+<app-navbar></app-navbar>
+
+<div class="page-wrapper">
+  <div class="page-header">
+    <h1>🏥 Admin Dashboard</h1>
+    <p>Hospital overview and management</p>
+  </div>
+
+  @if (loading) {
+    <div class="loading">
+      <div class="spinner-lg"></div>
+      <p>Loading dashboard...</p>
+    </div>
+  } @else {
+    <div class="stats-grid">
+      <div class="stat-card blue">
+        <div class="stat-icon-wrap blue-bg">👨‍⚕️</div>
+        <div class="stat-body">
+          <div class="stat-num">{{ stats.doctors }}</div>
+          <div class="stat-label">Total Doctors</div>
+        </div>
+        <a routerLink="/admin/doctors" class="stat-action">Manage →</a>
+      </div>
+
+      <div class="stat-card purple">
+        <div class="stat-icon-wrap purple-bg">🧑‍🦱</div>
+        <div class="stat-body">
+          <div class="stat-num">{{ stats.patients }}</div>
+          <div class="stat-label">Total Patients</div>
+        </div>
+        <a routerLink="/admin/patients" class="stat-action">Manage →</a>
+      </div>
+
+      <div class="stat-card teal">
+        <div class="stat-icon-wrap teal-bg">📅</div>
+        <div class="stat-body">
+          <div class="stat-num">{{ stats.appointments }}</div>
+          <div class="stat-label">Total Appointments</div>
+        </div>
+        <a routerLink="/admin/appointments" class="stat-action">Manage →</a>
+      </div>
+
+      <div class="stat-card orange">
+        <div class="stat-icon-wrap orange-bg">💊</div>
+        <div class="stat-body">
+          <div class="stat-num">{{ stats.prescriptions }}</div>
+          <div class="stat-label">Prescriptions</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-bar-section">
+      <h2 class="section-title">Appointment Status Breakdown</h2>
+      <div class="status-cards">
+        <div class="status-chip pending">
+          <span class="chip-dot"></span>
+          <span class="chip-num">{{ stats.pending }}</span>
+          <span class="chip-label">Pending</span>
+        </div>
+        <div class="status-chip confirmed">
+          <span class="chip-dot"></span>
+          <span class="chip-num">{{ stats.confirmed }}</span>
+          <span class="chip-label">Confirmed</span>
+        </div>
+        <div class="status-chip completed">
+          <span class="chip-dot"></span>
+          <span class="chip-num">{{ stats.completed }}</span>
+          <span class="chip-label">Completed</span>
+        </div>
+        <div class="status-chip cancelled">
+          <span class="chip-dot"></span>
+          <span class="chip-num">{{ stats.cancelled }}</span>
+          <span class="chip-label">Cancelled</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="recent-section">
+      <div class="recent-header">
+        <h2 class="section-title">Recent Appointments</h2>
+        <a routerLink="/admin/appointments" class="view-all">View All →</a>
+      </div>
+
+      <div class="apt-table">
+        <div class="apt-table-head">
+          <span>Patient</span>
+          <span>Doctor</span>
+          <span>Date & Time</span>
+          <span>Reason</span>
+          <span>Status</span>
+        </div>
+
+        @for (apt of recentAppointments; track apt.id) {
+          <div class="apt-table-row">
+            <span class="col-patient">🧑‍🦱 {{ apt.patientName || 'Patient #' + apt.patientId }}</span>
+            <span class="col-doctor">👨‍⚕️ {{ apt.doctorName || 'Doctor #' + apt.doctorId }}</span>
+            <span class="col-date">{{ apt.date }} · {{ apt.time }}</span>
+            <span class="col-reason">{{ apt.reason }}</span>
+            <span><span class="badge" [ngClass]="getStatusClass(apt.status)">{{ apt.status }}</span></span>
+          </div>
+        } @empty {
+          <div class="empty-state">
+            <span class="empty-icon">📅</span>
+            <p>No appointments yet.</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="quick-links">
+      <h2 class="section-title">Quick Actions</h2>
+      <div class="quick-grid">
+        <a routerLink="/admin/doctors" class="quick-card">
+          <span class="quick-icon">👨‍⚕️</span>
+          <span class="quick-label">Manage Doctors</span>
+          <span class="quick-arrow">→</span>
+        </a>
+        <a routerLink="/admin/patients" class="quick-card">
+          <span class="quick-icon">🧑‍🦱</span>
+          <span class="quick-label">Manage Patients</span>
+          <span class="quick-arrow">→</span>
+        </a>
+        <a routerLink="/admin/appointments" class="quick-card">
+          <span class="quick-icon">📅</span>
+          <span class="quick-label">Manage Appointments</span>
+          <span class="quick-arrow">→</span>
+        </a>
+        <a routerLink="/doctors" class="quick-card">
+          <span class="quick-icon">🔍</span>
+          <span class="quick-label">Browse Doctors</span>
+          <span class="quick-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,110 @@
+<app-navbar></app-navbar>
+
+<div class="page-wrapper">
+  <div class="page-header">
+    <h1>📅 Book an Appointment</h1>
+    <p>Schedule a visit with one of our specialists</p>
+  </div>
+
+  <div class="booking-layout">
+    <div class="form-card">
+      @if (success) { <div class="alert-success">✅ {{ success }}</div> }
+      @if (error) { <div class="alert-error">⚠️ {{ error }}</div> }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <div class="field-group">
+          <label>Select Doctor <span class="required">*</span></label>
+          <select formControlName="doctorId" [class.invalid]="form.get('doctorId')?.invalid && form.get('doctorId')?.touched">
+            <option value="">-- Choose a Doctor --</option>
+            @for (d of doctors; track d.id) {
+              <option [value]="d.id">
+                {{ d.name }} · {{ d.specialty }}{{ d.available ? '' : ' (Unavailable)' }}
+              </option>
+            }
+          </select>
+          @if (form.get('doctorId')?.invalid && form.get('doctorId')?.touched) {
+            <span class="field-error">Please select a doctor</span>
+          }
+        </div>
+
+        <div class="field-group">
+          <label>Appointment Date <span class="required">*</span></label>
+          <input type="date" formControlName="date" [min]="minDate"
+            [class.invalid]="form.get('date')?.invalid && form.get('date')?.touched" />
+          @if (form.get('date')?.invalid && form.get('date')?.touched) {
+            <span class="field-error">Please select a date</span>
+          }
+        </div>
+
+        <div class="field-group">
+          <label>Time Slot <span class="required">*</span></label>
+          <div class="time-slots">
+            @for (slot of timeSlots; track slot) {
+              <button type="button" 
+                class="time-slot"
+                [class.selected]="form.get('time')?.value === slot"
+                (click)="form.get('time')?.setValue(slot)">
+                {{ slot }}
+              </button>
+            }
+          </div>
+          @if (form.get('time')?.invalid && form.get('time')?.touched) {
+            <span class="field-error">Please select a time slot</span>
+          }
+        </div>
+
+        <div class="field-group">
+          <label>Reason for Visit <span class="required">*</span></label>
+          <textarea formControlName="reason" rows="4"
+            placeholder="Describe your symptoms or reason for this appointment..."
+            [class.invalid]="form.get('reason')?.invalid && form.get('reason')?.touched"></textarea>
+          @if (form.get('reason')?.invalid && form.get('reason')?.touched) {
+            <span class="field-error">Please describe your reason (min 10 characters)</span>
+          }
+        </div>
+
+        <button type="submit" class="btn-submit" [disabled]="loading">
+          @if (!loading) {
+            <span>Confirm Booking</span>
+          } @else {
+            <span class="spinner"></span>
+          }
+        </button>
+      </form>
+    </div>
+
+    @if (selectedDoctor) {
+      <div class="summary-card">
+        <h3>Booking Summary</h3>
+        <div class="summary-avatar">{{ selectedDoctor.name.charAt(0) }}</div>
+        <p class="summary-name">{{ selectedDoctor.name }}</p>
+        <p class="summary-spec">{{ selectedDoctor.specialty }}</p>
+        <div class="summary-divider"></div>
+        
+        @if (form.get('date')?.value) {
+          <div class="summary-row">
+            <span class="s-label">📅 Date</span>
+            <span>{{ form.get('date')?.value }}</span>
+          </div>
+        }
+
+        @if (form.get('time')?.value) {
+          <div class="summary-row">
+            <span class="s-label">🕐 Time</span>
+            <span>{{ form.get('time')?.value }}</span>
+          </div>
+        }
+
+        <div class="summary-note">
+          Your appointment will be <strong>pending</strong> until confirmed by the doctor.
+        </div>
+      </div>
+    } @else {
+      <div class="summary-card placeholder">
+        <div class="placeholder-icon">👨‍⚕️</div>
+        <p>Select a doctor to see booking summary</p>
+      </div>
+    }
+  </div>
+</div>

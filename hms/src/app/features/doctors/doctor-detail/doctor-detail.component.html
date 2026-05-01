@@ -1,0 +1,82 @@
+<app-navbar></app-navbar>
+
+<div class="page-wrapper">
+  
+  @if (loading) {
+    <div class="loading">
+      <div class="spinner-lg"></div>
+      <p>Loading doctor profile...</p>
+    </div>
+  } @else if (doctor) {
+    <a routerLink="/doctors" class="back-link">← Back to Doctors</a>
+
+    <div class="detail-layout">
+      <div class="sidebar">
+        <div class="avatar-xl">{{ doctor.name.charAt(0) }}</div>
+        <h2>{{ doctor.name }}</h2>
+        <span class="specialty-tag">{{ doctor.specialty }}</span>
+        
+        <div class="availability" [class.available]="doctor.available" [class.busy]="!doctor.available">
+          <span class="dot"></span>
+          {{ doctor.available ? 'Currently Available' : 'Currently Unavailable' }}
+        </div>
+        
+        <a routerLink="/appointments/book" [state]="{ doctorId: doctor.id }" class="btn-book-lg">
+          📅 Book Appointment
+        </a>
+      </div>
+
+      <div class="main-content">
+        <div class="info-card">
+          <h3 class="card-heading">Contact Information</h3>
+          <div class="info-row">
+            <span class="info-icon">✉️</span>
+            <div>
+              <span class="info-label">Email</span>
+              <span class="info-val">{{ doctor.email }}</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-icon">📞</span>
+            <div>
+              <span class="info-label">Phone</span>
+              <span class="info-val">{{ doctor.phone }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3 class="card-heading">Professional Details</h3>
+          <div class="info-row">
+            <span class="info-icon">🏥</span>
+            <div>
+              <span class="info-label">Specialty</span>
+              <span class="info-val">{{ doctor.specialty }}</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-icon">🏆</span>
+            <div>
+              <span class="info-label">Experience</span>
+              <span class="info-val">{{ doctor.experience }} years</span>
+            </div>
+          </div>
+        </div>
+
+        @if (doctor.bio) {
+          <div class="info-card">
+            <h3 class="card-heading">About</h3>
+            <p class="bio-text">{{ doctor.bio }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="not-found">
+      <span class="empty-icon">🔍</span>
+      <p>Doctor not found.</p>
+      <a routerLink="/doctors" class="back-link">← Back to Doctors</a>
+    </div>
+  }
+
+</div>

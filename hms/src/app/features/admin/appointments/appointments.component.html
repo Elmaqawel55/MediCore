@@ -1,0 +1,81 @@
+<app-navbar></app-navbar>
+
+<div class="page-wrapper">
+  <div class="page-header-row">
+    <div>
+      <h1>📅 Manage Appointments</h1>
+      <p>View and manage all hospital appointments</p>
+    </div>
+  </div>
+
+  <div class="filters-row">
+    <div class="filter-tabs">
+      @for (s of ['all','pending','confirmed','completed','cancelled']; track s) {
+        <button 
+          class="filter-tab" 
+          [class.active]="filterStatus === s" 
+          (click)="filterStatus = s">
+          {{ s | titlecase }}
+          <span class="filter-count">{{ countByStatus(s) }}</span>
+        </button>
+      }
+    </div>
+    <input type="text" [(ngModel)]="search" placeholder="🔍 Search patient or doctor..." class="search-input" />
+  </div>
+
+  @if (loading) {
+    <div class="loading">
+      <div class="spinner-lg"></div>
+      <p>Loading appointments...</p>
+    </div>
+  } @else {
+    <div class="data-table">
+      <div class="table-head">
+        <span>Patient</span>
+        <span>Doctor</span>
+        <span>Date & Time</span>
+        <span>Reason</span>
+        <span>Status</span>
+        <span>Actions</span>
+      </div>
+
+      @for (apt of filtered; track apt.id) {
+        <div class="table-row">
+          <span class="col-patient">{{ apt.patientName || 'Patient #' + apt.patientId }}</span>
+          <span class="col-doctor">{{ apt.doctorName || 'Doctor #' + apt.doctorId }}</span>
+          <span class="col-date">
+            <span class="date-main">{{ apt.date }}</span>
+            <span class="date-time">{{ apt.time }}</span>
+          </span>
+          <span class="col-reason">{{ apt.reason }}</span>
+          <span>
+            <span class="badge" [ngClass]="getStatusClass(apt.status)">{{ apt.status }}</span>
+          </span>
+          
+          <span class="col-actions">
+            <div class="action-menu">
+              @if (apt.status === 'pending') {
+                <button (click)="updateStatus(apt.id!, 'confirmed')" class="btn-action confirm" title="Confirm">✓</button>
+              }
+              
+              @if (apt.status === 'confirmed') {
+                <button (click)="updateStatus(apt.id!, 'completed')" class="btn-action complete" title="Mark Complete">★</button>
+              }
+
+              @if (apt.status !== 'cancelled' && apt.status !== 'completed') {
+                <button (click)="updateStatus(apt.id!, 'cancelled')" class="btn-action cancel" title="Cancel">✕</button>
+              }
+              
+              <button (click)="delete(apt.id!)" class="btn-action delete" title="Delete">🗑</button>
+            </div>
+          </span>
+        </div>
+      } @empty {
+        <div class="empty-state">
+          <span class="empty-icon">📅</span>
+          <p>No appointments found.</p>
+        </div>
+      }
+    </div>
+  }
+</div>

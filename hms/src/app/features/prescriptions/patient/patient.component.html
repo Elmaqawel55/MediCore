@@ -1,0 +1,82 @@
+<app-navbar></app-navbar>
+
+<div class="page-wrapper">
+  <div class="page-header">
+    <h1>💊 My Prescriptions</h1>
+    <p>Prescriptions issued by your doctors</p>
+  </div>
+
+  @if (loading) {
+    <div class="loading">
+      <div class="spinner-lg"></div>
+      <p>Loading prescriptions...</p>
+    </div>
+  } @else {
+    <div class="rx-list">
+      @for (rx of prescriptions; track rx.id) {
+        <div class="rx-card">
+          <div class="rx-card-header" (click)="toggle(rx.id!)">
+            <div class="rx-left">
+              <div class="rx-icon">💊</div>
+              <div class="rx-meta">
+                <p class="rx-doctor">Dr. {{ rx.doctorName }}</p>
+                <p class="rx-date">Issued: {{ rx.date }}</p>
+              </div>
+            </div>
+            <div class="rx-diag">{{ rx.diagnosis }}</div>
+            <div class="rx-right">
+              <span class="med-count">
+                {{ rx.medications.length }} medication{{ rx.medications.length !== 1 ? 's' : '' }}
+              </span>
+              <span class="expand-arrow">{{ expandedId === rx.id ? '▲' : '▼' }}</span>
+            </div>
+          </div>
+
+          @if (expandedId === rx.id) {
+            <div class="rx-body">
+              <h4 class="rx-section-title">Medications</h4>
+              <table class="med-table">
+                <thead>
+                  <tr>
+                    <th>Medication</th>
+                    <th>Dosage</th>
+                    <th>Frequency</th>
+                    <th>Duration</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (med of rx.medications; track $index) {
+                    <tr>
+                      <td class="med-name">{{ med.name }}</td>
+                      <td>{{ med.dosage || '—' }}</td>
+                      <td>{{ med.frequency || '—' }}</td>
+                      <td>{{ med.duration || '—' }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+
+              @if (rx.instructions) {
+                <div class="rx-instructions">
+                  <div class="instr-label">📋 Instructions</div>
+                  <p>{{ rx.instructions }}</p>
+                </div>
+              }
+
+              <div class="rx-footer-info">
+                <span>👨‍⚕️ Prescribed by: <strong>{{ rx.doctorName }}</strong></span>
+                <span>🗓️ Date: <strong>{{ rx.date }}</strong></span>
+              </div>
+            </div>
+          }
+        </div>
+      } @empty {
+        <div class="empty-state">
+          <span class="empty-icon">💊</span>
+          <p>No prescriptions found.</p>
+          <p class="empty-sub">Your prescriptions will appear here once a doctor adds them.</p>
+        </div>
+      }
+    </div>
+  }
+</div>

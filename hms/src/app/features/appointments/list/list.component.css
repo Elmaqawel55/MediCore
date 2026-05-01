@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap');
+
+.page-wrapper { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem; font-family: 'DM Sans', sans-serif; }
+
+.page-header-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; animation: headerIn 0.5s cubic-bezier(0.16,1,0.3,1) both; }
+@keyframes headerIn { from { opacity:0; transform: translateY(-18px); } to { opacity:1; transform: translateY(0); } }
+.page-header-row h1 { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: #f1f5f9; margin: 0 0 0.35rem; letter-spacing: -0.6px; }
+.page-header-row p { color: #64748b; margin: 0; }
+
+.btn-new { background: linear-gradient(135deg, #0ea5e9, #38bdf8); color: #fff; border: none; border-radius: 0.7rem; padding: 0.72rem 1.5rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; transition: transform 0.2s, box-shadow 0.2s; }
+.btn-new:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(14,165,233,0.32); }
+
+/* Filter tabs */
+.filter-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; animation: fadeUp 0.4s cubic-bezier(0.16,1,0.3,1) 0.1s both; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+
+.filter-tab { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 999px; padding: 0.45rem 1rem; color: #94a3b8; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem; }
+.filter-count { background: rgba(255,255,255,0.08); border-radius: 999px; padding: 0.1rem 0.45rem; font-size: 0.7rem; }
+.filter-tab:hover { border-color: rgba(56,189,248,0.3); color: #e2e8f0; }
+.filter-tab.active { background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.4); color: #38bdf8; }
+.filter-tab.active .filter-count { background: rgba(56,189,248,0.2); color: #38bdf8; }
+
+/* Appointment cards */
+.apt-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.apt-card {
+  background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 1rem; padding: 1.25rem 1.5rem;
+  display: flex; align-items: center; gap: 1.25rem;
+  transition: transform 0.2s cubic-bezier(0.16,1,0.3,1), border-color 0.2s, box-shadow 0.2s, background 0.15s;
+  animation: cardIn 0.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+.apt-card:nth-child(1) { animation-delay: 0.04s; }
+.apt-card:nth-child(2) { animation-delay: 0.08s; }
+.apt-card:nth-child(3) { animation-delay: 0.12s; }
+.apt-card:nth-child(4) { animation-delay: 0.16s; }
+.apt-card:nth-child(5) { animation-delay: 0.20s; }
+@keyframes cardIn { from { opacity:0; transform: translateX(-10px); } to { opacity:1; transform: translateX(0); } }
+
+.apt-card:hover { transform: translateX(4px); border-color: rgba(56,189,248,0.2); box-shadow: 0 8px 24px rgba(0,0,0,0.2); background: rgba(56,189,248,0.02); }
+
+/* Date block */
+.apt-card-left { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; min-width: 52px; }
+
+.apt-date-block { background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.2); border-radius: 0.75rem; padding: 0.4rem 0.6rem; text-align: center; min-width: 48px; }
+.apt-day   { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; color: #38bdf8; display: block; line-height: 1; }
+.apt-month { font-size: 0.65rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; display: block; }
+.apt-time  { font-size: 0.72rem; color: #64748b; font-weight: 600; white-space: nowrap; }
+
+/* Body */
+.apt-card-body { flex: 1; min-width: 0; }
+.apt-parties { margin-bottom: 0.3rem; }
+.apt-doctor { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; color: #f1f5f9; }
+.apt-reason { color: #94a3b8; font-size: 0.85rem; margin: 0.25rem 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.apt-notes  { background: rgba(255,255,255,0.04); border-radius: 0.5rem; padding: 0.45rem 0.75rem; font-size: 0.8rem; color: #94a3b8; margin-top: 0.5rem; }
+
+/* Right side */
+.apt-card-right { display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem; flex-shrink: 0; }
+
+.badge { padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; }
+.badge-pending   { background: rgba(253,224,71,0.1);  color: #fde047; border: 1px solid rgba(253,224,71,0.25); }
+.badge-confirmed { background: rgba(52,211,153,0.1);  color: #86efac; border: 1px solid rgba(52,211,153,0.25); }
+.badge-cancelled { background: rgba(248,113,113,0.1); color: #fca5a5; border: 1px solid rgba(248,113,113,0.25); }
+.badge-completed { background: rgba(56,189,248,0.1);  color: #7dd3fc; border: 1px solid rgba(56,189,248,0.25); }
+
+/* Doctor role action buttons */
+.btn-confirm { background: rgba(52,211,153,0.1); color: #86efac; border: 1px solid rgba(52,211,153,0.25); border-radius: 0.5rem; padding: 0.35rem 0.75rem; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.btn-confirm:hover { background: rgba(52,211,153,0.2); transform: translateY(-1px); }
+.btn-complete { background: rgba(56,189,248,0.1); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.25); border-radius: 0.5rem; padding: 0.35rem 0.75rem; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.btn-complete:hover { background: rgba(56,189,248,0.2); transform: translateY(-1px); }
+.btn-cancel-apt { background: rgba(248,113,113,0.1); color: #fca5a5; border: 1px solid rgba(248,113,113,0.25); border-radius: 0.5rem; padding: 0.35rem 0.75rem; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.btn-cancel-apt:hover { background: rgba(248,113,113,0.2); transform: translateY(-1px); }
+
+.loading { text-align: center; padding: 5rem; color: #64748b; }
+.spinner-lg { width: 44px; height: 44px; border: 3px solid rgba(56,189,248,0.12); border-top-color: #38bdf8; border-radius: 50%; animation: spin 0.75s linear infinite; margin: 0 auto 1.25rem; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.empty-state { text-align: center; padding: 5rem; color: #64748b; }
+.empty-icon { font-size: 3rem; display: block; margin-bottom: 1rem; animation: bounce 2.5s ease-in-out infinite; }
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+@media (max-width: 640px) { .apt-card { flex-wrap: wrap; } .apt-card-right { flex-direction: row; align-items: center; } }
